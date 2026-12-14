@@ -120,7 +120,6 @@ header {
   z-index: 6;
   background: #0b091299;
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(16px);
 }
 .bar,
 .foot,
@@ -229,6 +228,8 @@ nav a:hover:after {
   content: "";
   position: absolute;
   inset: 0;
+  max-width: 1440px;
+  margin: auto;
   pointer-events: none;
   background-image:
     linear-gradient(#c3a6ff0b 1px, transparent 1px),
@@ -459,22 +460,26 @@ article p {
   isolation: isolate;
   border-block: 1px solid var(--border);
 }
-.philosophy img,
+.philosophy .sunset,
 .philosophy:before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 68% 50%;
+
   z-index: -2;
 }
 .philosophy:before {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(90deg, #0b0912fa 0%, #0b0912db 32%, #0b091200 76%),
-    linear-gradient(0deg, #0b09126b, transparent);
+    linear-gradient(
+      90deg,
+      #0b0912fa 0%,
+      #0b0912ed calc(50% - 122px),
+      #0b091226 calc(50% + 152px)
+    ),
+    linear-gradient(0deg, #0b09124d, transparent);
 }
 .philosophy p,
 .philosophy ul {
@@ -708,9 +713,8 @@ footer {
     border-radius: 0;
     background: none;
   }
-  .philosophy img {
+  .philosophy .sunset {
     height: 64vw;
-    object-position: 80% 50%;
   }
   .philosophy:before {
     background: linear-gradient(transparent 25vw, var(--bg) 64vw);

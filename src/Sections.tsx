@@ -1,3 +1,4 @@
+import { Kingdom } from "./visual/Kingdom";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -210,13 +211,7 @@ export function ProgressShowcase() {
 export function Philosophy() {
   return (
     <section id="principles" className="philosophy">
-      <img
-        src={site.assets.rest}
-        width="1774"
-        height="887"
-        loading="lazy"
-        alt=""
-      />
+      <Kingdom sunset />
       <div className="wrap block">
         <Reveal>
           <div className="label" lang="en">

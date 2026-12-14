@@ -20,6 +20,18 @@ test("entrance, pause, scroll in both directions and anchor navigation", async (
   const enter = page.locator(".enter");
   await expect(enter).toBeInViewport();
   await expect(enter).toHaveCSS("opacity", "1");
+  expect(
+    await page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter(
+            (a) =>
+              a.playState === "running" &&
+              a.effect?.getTiming().iterations === Infinity,
+          ).length,
+    ),
+  ).toBeLessThanOrEqual(15);
   await expect(page.locator(".dust i").first()).toHaveCSS(
     "animation-play-state",
     "running",
@@ -98,6 +110,8 @@ for (const [width, height] of [
   [1024, 600],
   [1440, 900],
   [1920, 1080],
+  [3396, 1222],
+  [5120, 1440],
 ]) {
   test("layout " + width + " and direct links", async ({ page }) => {
     await page.setViewportSize({ width, height });
@@ -110,6 +124,13 @@ for (const [width, height] of [
     await page.goto("./#intro");
     await expect(page.locator(".enter")).toBeInViewport({ ratio: 1 });
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("img, svg image")).toHaveCount(0);
+    await expect(page.locator(".kingdom")).toHaveCount(2);
+    const moon = await page
+      .locator('.intro .kingdom circle[r="202"]')
+      .boundingBox();
+    expect(moon!.width).toBeCloseTo(moon!.height, 1);
+    expect(moon!.x + moon!.width / 2).toBeCloseTo(width / 2, 1);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);

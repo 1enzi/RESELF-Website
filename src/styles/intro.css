@@ -11,40 +11,27 @@
   place-items: center;
 }
 .sky,
-.light,
 .dust,
-.intro:after,
-.sky img {
+.kingdom,
+.ruins {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.sky img {
-  object-fit: cover;
-  object-position: 50% 50%;
-}
-.intro:after {
+
+.sky:after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 17%;
   content: "";
-  background:
-    linear-gradient(transparent 76%, #08060d38 83%, var(--deep) 100%),
-    radial-gradient(
-      ellipse at 50% 47%,
-      transparent 37%,
-      #08060d38 83%,
-      #08060d88
-    );
+  background: linear-gradient(transparent, var(--deep));
   z-index: 1;
 }
-.light {
-  background: radial-gradient(
-    ellipse 42% 19% at 50% 67%,
-    #efd3ff55,
-    transparent
-  );
-  animation: breathe 7s ease-in-out infinite alternate;
-}
+
 .dust i {
   position: absolute;
   border-radius: 100%;
@@ -59,7 +46,7 @@
 .dust i:nth-child(3n) {
   animation-name: twinkle;
 }
-.dust i:nth-child(8n + 1) {
+.dust i:nth-child(4n + 1) {
   border-radius: 100% 0;
   width: calc(var(--size) * 2);
   background: #ecceff;
@@ -74,26 +61,32 @@
   z-index: 2;
 }
 .ring {
-  width: min(80vh, 76vw);
-  color: #e0c3ff;
-  opacity: 0.5;
+  width: min(80vh, 76vw, 1050px);
   mask-image: linear-gradient(
-    #0001 11%,
-    #0007 31%,
-    #0008 53%,
-    #0003 75%,
-    transparent 90%
+    transparent 8%,
+    #000 29%,
+    #000 64%,
+    transparent 80%
   );
+  color: #e0c3ff;
+  opacity: 0.9;
 }
 .seal {
   display: block;
   width: 100%;
-  animation: turn 125s linear infinite;
+  opacity: 0.42;
+}
+.sigil {
+  width: fit-content;
+  margin: auto;
+}
+.title {
+  width: fit-content;
+  max-width: 100%;
 }
 .mark {
   width: clamp(46px, min(7.7vh, 10vw), 98px);
   margin: auto;
-  filter: drop-shadow(0 0 15px #cea4ff77);
 }
 .mark svg {
   display: block;
@@ -122,7 +115,7 @@
   align-items: center;
   justify-content: center;
   text-transform: uppercase;
-  font-size: clamp(10px, 1vw, 15px);
+  font-size: clamp(11px, min(1.05vw, 1.65vh), 20px);
   font-weight: 600;
   letter-spacing: 0.39em;
   color: #fff5ff;
@@ -150,7 +143,7 @@
 .enter {
   flex-direction: column;
   letter-spacing: 0.21em;
-  font-size: clamp(10px, 0.8vw, 13px);
+  font-size: clamp(11px, min(.9vw, 1.4vh), 17px);
   padding: 5px 12px;
   gap: 7px;
   min-height: 44px;
@@ -177,7 +170,7 @@
   border-color: var(--violet);
   color: var(--violet);
 }
-.intro[data-paused="true"] :is(.seal, .dust i, .enter svg, .light) {
+.intro[data-paused="true"] :is(.dust i, .enter svg) {
   animation-play-state: paused;
 }
 @keyframes rise {
@@ -210,29 +203,13 @@
     transform: translateY(5px);
   }
 }
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
+
 @keyframes spread {
   from {
     scale: 0.95 1;
   }
 }
-@keyframes breathe {
-  from {
-    opacity: 0.16;
-  }
-  to {
-    opacity: 0.86;
-  }
-}
-@media (min-aspect-ratio: 19/10) {
-  .sky img {
-    object-fit: fill;
-  }
-}
+
 @media (max-width: 700px) {
   .ring {
     width: 110vw;
@@ -252,12 +229,10 @@
   .mark {
     width: min(15vw, 9vh);
   }
-  .dust i:nth-child(2n) {
+  .dust i:nth-child(even) {
     display: none;
   }
-  .sky {
-    transform: none !important;
-  }
+
   .enter {
     font-size: 10px;
     letter-spacing: 0.15em;
@@ -281,8 +256,8 @@
   .word {
     font-size: min(13vh, 13vw);
   }
-  .intro:after {
-    background: linear-gradient(transparent 73%, var(--deep));
+  .sky:after {
+    height: 27%;
   }
   .ring {
     width: 66vh;
@@ -292,10 +267,38 @@
   .intro * {
     animation: none !important;
   }
-  .light {
-    opacity: 0.3;
-  }
+
   .dust i {
     opacity: 0.5;
   }
 }
+
+@media (max-aspect-ratio: 6/5) {
+  .ruins {
+    display: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 701px) and (max-width: 2200px) {
+    .intro {
+      view-timeline-name: --departure;
+    }
+    .intro[data-paused="false"] .ring {
+      animation: departure linear both;
+      animation-timeline: --departure;
+      animation-range: exit 12% exit 70%;
+    }
+  }
+}
+@keyframes departure {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.09);
+    opacity: 0;
+  }
+}
+
+

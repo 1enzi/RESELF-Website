@@ -6,7 +6,6 @@ import {
   Box,
   ShieldCheck,
 } from "lucide-react";
-const file = (path: string) => import.meta.env.BASE_URL + path;
 type Visual =
   | { kind: "concept"; avatar?: string }
   | { kind: "screenshot"; src: string; alt: string };
@@ -16,9 +15,6 @@ export const site = {
   motto: "Become who you choose to be.",
   github: "https://github.com/1enzi/RESELF-Website",
   assets: {
-    intro: file("dawn.webp"),
-    portrait: file("dawn-mobile.webp"),
-    rest: file("rest.webp"),
     player: { kind: "concept" } as Visual,
   },
   nav: [

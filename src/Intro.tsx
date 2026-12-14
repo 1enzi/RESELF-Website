@@ -9,15 +9,16 @@ import {
 import { Pause, Play } from "lucide-react";
 import { site } from "./content/site";
 import { entrance } from "./motion/presets";
+import { Kingdom, Ruins } from "./visual/Kingdom";
 import { Mark } from "./visual/Artwork";
 
 const particles = Array.from(
-  { length: 64 },
+  { length: 14 },
   (_, i) =>
     ({
       left: ((i * 61.803) % 100) + "%",
       top: ((i * i * 23.75 + i * 7.123) % 100) + "%",
-      "--size": (i % 8 === 0 ? 5 : 1 + (i % 3)) + "px",
+      "--size": (i % 4 === 0 ? 5 : 2 + (i % 3)) + "px",
       "--wind": (i % 2 === 0 ? -1 : 1) * (16 + (i % 7) * 9) + "px",
       animationDuration: 7 + (i % 9) + "s",
       animationDelay: -((i * 3.713) % 15) + "s",
@@ -80,10 +81,9 @@ export function CinematicIntro() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const scale = useTransform(p, [0.15, 0.55], [1, 1.12]);
+
   const y = useTransform(p, [0.15, 0.6], [0, 24]);
-  const opacity = useTransform(p, [0.45, 0.9], [1, 0]);
-  const drift = useTransform(p, [0, 1], ["0%", "15%"]);
+
   const still = reduced || paused;
   const appear = (delay: number, mark = false) => ({
     initial: reduced
@@ -101,28 +101,16 @@ export function CinematicIntro() {
       aria-label={site.name}
       data-paused={still || !inView || hidden}
     >
-      <motion.div className="sky" style={still ? {} : { y: drift, opacity }}>
-        <picture>
-          <source
-            media="(max-aspect-ratio: 4/5)"
-            srcSet={site.assets.portrait}
-          />
-          <img
-            src={site.assets.intro}
-            alt=""
-            width="1672"
-            height="941"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="light" />
+      <div className="sky" aria-hidden="true">
+        <Kingdom />
+        <Ruins />
         <Firmament />
-      </motion.div>
-      <motion.div className="ring" style={still ? {} : { scale, opacity }}>
+      </div>
+      <div className="ring">
         <Seal />
-      </motion.div>
+      </div>
       <div className="title">
-        <motion.div style={still ? {} : { y }}>
+        <motion.div className="sigil" style={still ? {} : { y }}>
           <motion.div className="mark" {...appear(0.04, true)}>
             <Mark />
           </motion.div>
