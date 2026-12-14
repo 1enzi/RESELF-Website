@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#08060D" />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>RE:SELF — Твоя следующая глава</title>
+    <meta
+      name="description"
+      content="RE:SELF — RPG-трекер тренировок, привычек и целей. Твоя жизнь, твой персонаж, твой путь. Бесплатно и без регистрации."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="RE:SELF — Твоя следующая глава" />
+    <meta
+      property="og:description"
+      content="Тренируйся, развивай навыки и прокачивай персонажа в реальной жизни."
+    />
+    <meta property="og:image:alt" content="RE:SELF — начало новой главы" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RE:SELF — Твоя следующая глава" />
+    <meta
+      name="twitter:description"
+      content="Тренируйся, развивай навыки и прокачивай персонажа в реальной жизни."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./dawn-mobile.webp"
+      media="(max-aspect-ratio: 4/5)"
+      as="image"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="./dawn.webp"
+      media="(aspect-ratio > 4/5)"
+      as="image"
+      fetchpriority="high"
+    />
+  </head>
+  <body style="margin: 0; background: #08060d; color: #f4efff">
+    <div id="root">
+      <picture
+        ><source media="(max-aspect-ratio: 4/5)" srcset="./dawn-mobile.webp" />
+        <img
+          style="
+            display: block;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            object-fit: cover;
+          "
+          src="./dawn.webp"
+          alt=""
+          fetchpriority="high"
+      /></picture>
+    </div>
+    <noscript
+      >RE:SELF — RPG-трекер тренировок и целей для Android. Проект в разработке.
+      Для интерактивной презентации включите JavaScript.</noscript
+    >
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

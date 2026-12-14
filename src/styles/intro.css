@@ -1,0 +1,301 @@
+.intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  min-height: 290px;
+  background: var(--deep);
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+.sky,
+.light,
+.dust,
+.intro:after,
+.sky img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sky img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.intro:after {
+  content: "";
+  background:
+    linear-gradient(transparent 76%, #08060d38 83%, var(--deep) 100%),
+    radial-gradient(
+      ellipse at 50% 47%,
+      transparent 37%,
+      #08060d38 83%,
+      #08060d88
+    );
+  z-index: 1;
+}
+.light {
+  background: radial-gradient(
+    ellipse 42% 19% at 50% 67%,
+    #efd3ff55,
+    transparent
+  );
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+.dust i {
+  position: absolute;
+  border-radius: 100%;
+  background: #ffedff;
+  width: var(--size);
+  height: var(--size);
+  box-shadow:
+    0 0 6px 1px #ebaeff,
+    0 0 18px 4px #b654ff99;
+  animation: rise linear infinite;
+}
+.dust i:nth-child(3n) {
+  animation-name: twinkle;
+}
+.dust i:nth-child(8n + 1) {
+  border-radius: 100% 0;
+  width: calc(var(--size) * 2);
+  background: #ecceff;
+}
+.title,
+.ring {
+  position: absolute;
+  top: 39%;
+  translate: 0 -50%;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.ring {
+  width: min(80vh, 76vw);
+  color: #e0c3ff;
+  opacity: 0.5;
+  mask-image: linear-gradient(
+    #0001 11%,
+    #0007 31%,
+    #0008 53%,
+    #0003 75%,
+    transparent 90%
+  );
+}
+.seal {
+  display: block;
+  width: 100%;
+  animation: turn 125s linear infinite;
+}
+.mark {
+  width: clamp(46px, min(7.7vh, 10vw), 98px);
+  margin: auto;
+  filter: drop-shadow(0 0 15px #cea4ff77);
+}
+.mark svg {
+  display: block;
+  width: 100%;
+}
+.word {
+  font:
+    500 clamp(54px, min(15.8vh, 14vw), 195px)/1 "Cinzel",
+    Georgia,
+    serif;
+  letter-spacing: 0.085em;
+  padding-left: 0.085em;
+  margin: 2.1vh auto 1.8vh;
+  color: #fff9ff;
+  text-shadow:
+    0 0 20px #e6bef944,
+    0 2px 6px #29143e88;
+  animation: spread 0.88s var(--ease);
+}
+.word span {
+  color: var(--violet);
+}
+.tag,
+.enter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font-size: clamp(10px, 1vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.39em;
+  color: #fff5ff;
+  text-shadow: 0 1px 5px #140528;
+}
+.tag {
+  gap: 1.55em;
+}
+.tag:before,
+.tag:after {
+  content: "";
+  height: 1px;
+  width: min(8vw, 108px);
+  background: linear-gradient(90deg, transparent, #e6d3ff);
+}
+.tag:after {
+  rotate: 180deg;
+}
+.enter,
+.pause {
+  position: absolute;
+  z-index: 3;
+  bottom: max(2.5%, env(safe-area-inset-bottom));
+}
+.enter {
+  flex-direction: column;
+  letter-spacing: 0.21em;
+  font-size: clamp(10px, 0.8vw, 13px);
+  padding: 5px 12px;
+  gap: 7px;
+  min-height: 44px;
+}
+.enter svg {
+  animation: invite 2.7s ease-in-out infinite;
+  stroke-width: 1.25;
+  color: #ecd6ff;
+}
+.enter:hover {
+  color: var(--violet);
+}
+.pause {
+  right: max(var(--gutter), env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #e6cbff55;
+  background: #0b091258;
+  display: grid;
+  place-items: center;
+}
+.pause:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.intro[data-paused="true"] :is(.seal, .dust i, .enter svg, .light) {
+  animation-play-state: paused;
+}
+@keyframes rise {
+  0% {
+    transform: translate(0, 20vh) rotate(0);
+    opacity: 0;
+  }
+  32%,
+  62% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(var(--wind), -24vh) rotate(190deg);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.04;
+    transform: scale(0.6);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+@keyframes invite {
+  50% {
+    transform: translateY(5px);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spread {
+  from {
+    scale: 0.95 1;
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 0.86;
+  }
+}
+@media (min-aspect-ratio: 19/10) {
+  .sky img {
+    object-fit: fill;
+  }
+}
+@media (max-width: 700px) {
+  .ring {
+    width: 110vw;
+  }
+  .word {
+    font-size: min(18vw, 14vh);
+  }
+  .tag {
+    font-size: clamp(9px, 2.4vw, 12px);
+    letter-spacing: 0.28em;
+    gap: 10px;
+  }
+  .title,
+  .ring {
+    top: 40%;
+  }
+  .mark {
+    width: min(15vw, 9vh);
+  }
+  .dust i:nth-child(2n) {
+    display: none;
+  }
+  .sky {
+    transform: none !important;
+  }
+  .enter {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+  }
+  .pause {
+    right: 12px;
+  }
+}
+@media (max-height: 520px) {
+  .enter {
+    flex-direction: row;
+    bottom: 1%;
+    font-size: 10px;
+  }
+  .mark {
+    width: 10vh;
+  }
+  .tag {
+    font-size: 9px;
+  }
+  .word {
+    font-size: min(13vh, 13vw);
+  }
+  .intro:after {
+    background: linear-gradient(transparent 73%, var(--deep));
+  }
+  .ring {
+    width: 66vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro * {
+    animation: none !important;
+  }
+  .light {
+    opacity: 0.3;
+  }
+  .dust i {
+    opacity: 0.5;
+  }
+}

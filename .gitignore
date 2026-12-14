@@ -1,0 +1,8 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+screenshots/
+*.local
+*.log
+.DS_Store

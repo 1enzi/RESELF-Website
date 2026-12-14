@@ -1,0 +1,42 @@
+{
+  "name": "reself-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src tests",
+    "test:e2e": "npm run build && playwright test",
+    "test": "vitest run tests/links.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/cinzel": "^5.3.1",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "lucide-react": "0.562",
+    "motion": "^12.43.0",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1",
+    "@types/node": "22",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@vitejs/plugin-react": "5",
+    "eslint": "9",
+    "lighthouse": "^12.8.2",
+    "prettier": "3",
+    "typescript": "5.9",
+    "typescript-eslint": "8",
+    "vite": "7",
+    "vitest": "^3.2.7"
+  }
+}

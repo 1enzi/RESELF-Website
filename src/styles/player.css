@@ -1,0 +1,230 @@
+.player {
+  margin: 0;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  isolation: isolate;
+  padding: 22px 0 0;
+}
+.orbit {
+  width: 112%;
+  max-width: 620px;
+  position: absolute;
+  inset: 46% auto auto 50%;
+  translate: -50% -50%;
+  z-index: -1;
+}
+.frame,
+.screen {
+  width: min(350px, 88%);
+  position: relative;
+}
+.screen {
+  aspect-ratio: 9/18;
+  object-fit: contain;
+}
+.mock {
+  padding: 18px;
+  border: 1px solid #9470be;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #241a36, #100b1b 65%);
+  box-shadow:
+    0 18px 55px #0008,
+    0 0 45px #a970ff21;
+  transition: transform 0.48s var(--ease);
+}
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+small,
+.stats dt,
+.quest b {
+  display: block;
+  font: 11px/1.35 var(--mono);
+  letter-spacing: 0.07em;
+  color: var(--violet);
+  text-transform: uppercase;
+}
+.mint,
+.complete small,
+.reward small,
+.quest b {
+  color: var(--green);
+}
+.avatar {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 300/168;
+  margin: 14px 0;
+  border-radius: var(--radius);
+  border: 1px solid #4d3967;
+  background:
+    radial-gradient(ellipse at 50% 70%, #7341ba44, transparent 71%), #100b1b;
+}
+.avatar svg,
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar small {
+  position: absolute;
+  bottom: 7px;
+  left: 8px;
+  background: #100b1bde;
+  padding: 2px 4px;
+  font-size: 9px;
+  text-shadow: 0 1px 4px black;
+}
+.line strong {
+  display: block;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+.rank {
+  border: 1px solid #785aa0;
+  padding: 5px 13px;
+  border-radius: var(--radius);
+  color: var(--violet);
+  background: #291b3d;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.rank small {
+  font-size: 9px;
+}
+.xpinfo {
+  margin: 16px 0 6px;
+}
+.xp {
+  background: #38294d;
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.xp div {
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--purple), #e3ceff);
+  box-shadow: 0 0 12px var(--violet);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 15px 0;
+}
+.stats div,
+.complete {
+  border: 1px solid #392950;
+  background: var(--raised);
+  border-radius: var(--radius);
+  padding: 8px 11px;
+}
+.stats dd {
+  font-weight: 750;
+  margin: 0;
+  font-size: 18px;
+}
+.complete {
+  font-size: 12px;
+  padding: 12px 9px;
+  background: #231834;
+  border-color: #55406d;
+}
+.complete svg,
+.reward svg {
+  color: var(--green);
+}
+.complete small {
+  margin-left: auto;
+}
+.reward {
+  position: absolute;
+  right: -21%;
+  bottom: -48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid #9876c6;
+  background: linear-gradient(120deg, #322045, #191126);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px #08051099;
+  font-size: 14px;
+  font-weight: 700;
+}
+.reward small {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  margin-bottom: 3px;
+}
+figcaption {
+  margin-top: 70px;
+  text-align: center;
+  color: var(--muted);
+  font: 10px/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mock {
+    transform: perspective(900px) rotateY(-2deg) rotate(-2deg);
+  }
+  .frame:hover .mock {
+    transform: perspective(900px) rotateY(2deg) rotate(0.6deg);
+  }
+}
+@media (max-width: 1100px) {
+  .reward {
+    right: -8%;
+  }
+}
+@media (max-width: 850px) {
+  .frame {
+    width: min(345px, 96%);
+  }
+  .reward {
+    right: -3%;
+    bottom: -43px;
+    padding: 9px 13px;
+  }
+  .player {
+    padding-bottom: 0;
+  }
+  figcaption {
+    margin-top: 60px;
+  }
+}
+@media (max-width: 440px) {
+  .mock {
+    padding: 13px;
+  }
+  .stats div {
+    padding: 7px;
+  }
+  .reward {
+    right: -2%;
+    bottom: -45px;
+  }
+  .complete {
+    font-size: 11px;
+    padding: 12px 6px;
+  }
+  .complete small {
+    font-size: 9px;
+  }
+  .avatar small {
+    font-size: 8px;
+  }
+  figcaption {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+}
