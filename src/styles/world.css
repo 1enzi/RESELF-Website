@@ -1,0 +1,297 @@
+.firmament,
+.valley,
+.mountains,
+.suspended,
+.relics,
+.foreground,
+.ruins,
+.passage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.intro[data-quality="full"] .briar {
+  transform-origin: 0 0;
+  animation: rustle 4.7s -2s ease-in-out infinite alternate;
+}
+@keyframes rustle {
+  40% {
+    transform: rotate(1.4deg);
+  }
+  to {
+    transform: rotate(-1deg);
+  }
+}
+.foreground {
+  left: -1%;
+  width: 102%;
+}
+.foreground:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -12%;
+  height: 13%;
+  background: linear-gradient(transparent, var(--deep) 52%);
+  pointer-events: none;
+}
+.sky:after {
+  height: 22%;
+}
+.left-arch,
+.right-arch,
+.bluff,
+.wanderer {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  bottom: 0;
+}
+.left-arch {
+  left: 0;
+}
+.right-arch {
+  right: 0;
+}
+.ledge {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  pointer-events: none;
+}
+.bluff {
+  left: 50%;
+  height: 56.52%;
+  bottom: -8.7%;
+  translate: -31.053% 0;
+}
+.wanderer {
+  transform: translateZ(0);
+  left: 50%;
+  height: 44.35%;
+  bottom: 40.22%;
+  translate: -25% 0;
+}
+.silk {
+  animation: billow var(--wind-cycle) ease-in-out infinite alternate;
+}
+.ribbon {
+  animation: streamer 3.9s -0.95s ease-in-out infinite alternate;
+}
+@keyframes billow {
+  50% {
+    d: path(
+      "M12-148C44-145 60-103 91-107C126-108 138-125 179-98C142-113 136-80 99-84C126-74 144-84 165-65C142-77 118-54 85-70C105-51 120-64 145-46C111-63 89-22 43-51C30-58 17-54 5-64Z"
+    );
+  }
+  100% {
+    d: path(
+      "M12-148C44-145 55-117 91-119C126-120 145-123 179-127C142-103 136-97 99-93C126-83 144-105 165-90C142-97 118-62 85-76C105-57 120-82 145-57C111-65 89-32 43-51C30-58 17-54 5-64Z"
+    );
+  }
+}
+@keyframes streamer {
+  55% {
+    d: path("M19-146C60-128 99-136 142-152C99-130 72-119 19-141Z");
+  }
+  100% {
+    d: path("M19-146C66-137 74-161 138-154C76-154 68-126 19-141Z");
+  }
+}
+.corona {
+  position: absolute;
+  top: 15.8%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 45cqh;
+  height: 14%;
+  background: radial-gradient(ellipse, #eedcff42, transparent 65%);
+  animation: aura var(--breath) ease-in-out infinite alternate;
+}
+@keyframes aura {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+.meteor {
+  position: absolute;
+  top: 13%;
+  left: 72%;
+  width: 12cqh;
+  height: 1px;
+  rotate: -24deg;
+  background: linear-gradient(90deg, white, transparent);
+  animation: meteor 22s -6s linear infinite;
+  opacity: 0;
+}
+@keyframes meteor {
+  0%,
+  53%,
+  58%,
+  100% {
+    opacity: 0;
+  }
+  53% {
+    transform: translateX(0);
+  }
+  54% {
+    opacity: 0.62;
+  }
+  58% {
+    transform: translateX(-22cqh);
+  }
+}
+.spark {
+  position: absolute;
+  left: 25%;
+  top: 24%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffedff;
+  box-shadow: 0 0 10px 2px #dfaaff;
+  animation: aura 3.8s -2s ease-in-out infinite alternate;
+}
+.relic {
+  position: absolute;
+  height: auto;
+  animation: float var(--drift) ease-in-out infinite alternate;
+}
+.west {
+  width: 5.7cqh;
+  left: calc(50% - 45cqh);
+  top: 19%;
+  rotate: 12deg;
+  opacity: 0.85;
+}
+.east {
+  width: 4cqh;
+  left: calc(50% + 40cqh);
+  top: 34%;
+  rotate: -18deg;
+  animation-duration: 8.6s;
+  animation-delay: -6s;
+  opacity: 0.68;
+}
+@keyframes float {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(7%);
+  }
+}
+.fog {
+  position: absolute;
+  left: 22%;
+  bottom: 19%;
+  width: 56%;
+  height: 12%;
+  opacity: 0.46;
+  background:
+    radial-gradient(ellipse 42% 48% at 42% 52%, #dbc1e9, transparent 100%),
+    radial-gradient(ellipse 38% 33% at 62% 38%, #e6cced99, transparent 100%);
+  animation: mist var(--mist) -9s ease-in-out infinite alternate;
+}
+@keyframes mist {
+  from {
+    transform: translateX(-19%);
+  }
+  to {
+    transform: translateX(20%);
+  }
+}
+.passage {
+  top: auto;
+  bottom: 0;
+  height: 48%;
+  background:
+    radial-gradient(ellipse at 48% 67%, #9f7bb8a1, transparent 60%),
+    linear-gradient(transparent, #533665aa 54%, var(--deep) 100%);
+}
+.intro[data-quality="wide"] :is(.meteor, .spark, .corona, .east) {
+  animation: none;
+}
+.intro[data-quality="wide"] .corona,
+.intro[data-quality="compact"] .corona {
+  opacity: 0.42;
+}
+.intro[data-quality="compact"] :is(.meteor, .spark, .corona, .east, .fog) {
+  animation: none;
+}
+@media (max-aspect-ratio: 7/5) {
+  .left-arch {
+    left: -10cqh;
+  }
+  .right-arch {
+    right: -15cqh;
+  }
+  .west {
+    left: 9%;
+    top: 16%;
+    width: 4cqh;
+  }
+  .east {
+    left: auto;
+    right: 9%;
+    top: 58%;
+    width: 2.5cqh;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .ruins,
+  .meteor,
+  .spark {
+    display: none;
+  }
+  .flock {
+    transform: translate(-41px, 324px) scale(0.43);
+  }
+  .abbey {
+    transform: translate(-188px, 648px) scale(0.36) translate(534px, -584px);
+  }
+  .watch {
+    transform: translate(208px, 626px) scale(0.46) translate(-505px, -581px);
+  }
+  .fog {
+    width: 90%;
+    left: 5%;
+  }
+  .west {
+    left: 7%;
+    top: 18%;
+    width: 2.5cqh;
+  }
+  .east {
+    right: 6%;
+    top: 19%;
+    width: 1.75cqh;
+  }
+  .wanderer {
+    height: 39%;
+    bottom: 40%;
+  }
+}
+@media (max-height: 520px) {
+  .enter {
+    padding-block: 3px;
+  }
+  .pause span {
+    display: none;
+  }
+  .pause {
+    padding: 0;
+    justify-content: center;
+  }
+  .wanderer {
+    height: 42%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meteor {
+    display: none;
+  }
+}

@@ -1,39 +1,30 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import {
   motion,
-  useInView,
+  useMotionValue,
   useReducedMotion,
+  useInView,
   useScroll,
+  useSpring,
   useTransform,
+  type MotionValue,
 } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import { site } from "./content/site";
 import { entrance } from "./motion/presets";
-import { Kingdom, Ruins } from "./visual/Kingdom";
 import { Mark } from "./visual/Artwork";
-
-const particles = Array.from(
-  { length: 14 },
-  (_, i) =>
-    ({
-      left: ((i * 61.803) % 100) + "%",
-      top: ((i * i * 23.75 + i * 7.123) % 100) + "%",
-      "--size": (i % 4 === 0 ? 5 : 2 + (i % 3)) + "px",
-      "--wind": (i % 2 === 0 ? -1 : 1) * (16 + (i % 7) * 9) + "px",
-      animationDuration: 7 + (i % 9) + "s",
-      animationDelay: -((i * 3.713) % 15) + "s",
-    }) as CSSProperties,
-);
-
-function Firmament() {
-  return (
-    <div className="dust" aria-hidden="true">
-      {particles.map((style, i) => (
-        <i key={i} style={style} />
-      ))}
-    </div>
-  );
-}
+import { SkyLayer, FloatingCrystals } from "./visual/intro/Heavens";
+import { MountainLayers } from "./visual/intro/Valley";
+import { ForegroundRuins } from "./visual/intro/Ruins";
+import { Bluff, Wanderer } from "./visual/intro/Traveler";
+import { quality, settings } from "./visual/intro/scene";
+import "./styles/world.css";
 
 function Seal() {
   return (
@@ -66,54 +57,30 @@ function Seal() {
   );
 }
 
-export function CinematicIntro() {
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const inView = useInView(ref);
-  const [paused, setPaused] = useState(false);
-  const [hidden, setHidden] = useState(document.hidden);
-  useEffect(() => {
-    const change = () => setHidden(document.hidden);
-    document.addEventListener("visibilitychange", change);
-    return () => document.removeEventListener("visibilitychange", change);
-  }, []);
-  const { scrollYProgress: p } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const y = useTransform(p, [0.15, 0.6], [0, 24]);
-
-  const still = reduced || paused;
+function IntroTypography({
+  still,
+  progress,
+}: {
+  still: boolean;
+  progress: MotionValue<number>;
+}) {
+  const opacity = useTransform(progress, [0, 0.06, 0.42, 1], [1, 1, 0, 0]);
+  const y = useTransform(progress, [0, 0.48], [0, 28]);
   const appear = (delay: number, mark = false) => ({
-    initial: reduced
+    initial: still
       ? false
       : { opacity: mark ? 0 : 0.16, y: mark ? 0 : 12, scale: mark ? 0.96 : 1 },
     animate: { opacity: 1, y: 0, scale: 1 },
-    transition: reduced ? { duration: 0 } : entrance(delay, 0.72),
+    transition: still ? { duration: 0 } : entrance(delay, 0.72),
   });
-  const label = paused ? "Включить анимацию" : "Приостановить анимацию";
   return (
-    <section
-      ref={ref}
-      id="intro"
-      className="intro"
-      aria-label={site.name}
-      data-paused={still || !inView || hidden}
-    >
-      <div className="sky" aria-hidden="true">
-        <Kingdom />
-        <Ruins />
-        <Firmament />
-      </div>
-      <div className="ring">
+    <>
+      <motion.div className="ring" style={still ? {} : { opacity }}>
         <Seal />
-      </div>
-      <div className="title">
-        <motion.div className="sigil" style={still ? {} : { y }}>
-          <motion.div className="mark" {...appear(0.04, true)}>
-            <Mark />
-          </motion.div>
+      </motion.div>
+      <motion.div className="title" style={still ? {} : { opacity, y }}>
+        <motion.div className="mark" {...appear(0.04, true)}>
+          <Mark />
         </motion.div>
         <motion.div
           className="word"
@@ -126,7 +93,7 @@ export function CinematicIntro() {
         <motion.div className="tag" lang="en" {...appear(0.24)}>
           {site.intro}
         </motion.div>
-      </div>
+      </motion.div>
       <motion.a className="enter" href="#about" {...appear(0.34)}>
         Открыть систему
         <svg
@@ -140,16 +107,186 @@ export function CinematicIntro() {
           <path d="M16 1v27M8 20l8 8 8-8M2 14l14 14 14-14" />
         </svg>
       </motion.a>
+    </>
+  );
+}
+
+function MotionControls({
+  paused,
+  toggle,
+}: {
+  paused: boolean;
+  toggle: () => void;
+}) {
+  const label = paused ? "Включить анимацию" : "Приостановить анимацию";
+  return (
+    <button
+      className="pause"
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={toggle}
+    >
+      {paused ? <Play size={18} /> : <Pause size={18} />}
+      <span>{paused ? "Продолжить" : "Пауза"}</span>
+    </button>
+  );
+}
+
+const motes = [
+  [21, 69, 3, 14],
+  [80, 75, 3, 11],
+  [33, 84, 5, 17],
+  [72, 56, 2, 9],
+];
+function AtmosphericParticles({ count }: { count: number }) {
+  return (
+    <div className="dust">
+      {motes.slice(0, count).map(([x, y, size, seconds], i) => (
+        <i
+          key={i}
+          style={
+            {
+              left: x + "%",
+              top: y + "%",
+              "--size": size + "px",
+              "--wind": (i % 2 ? -48 : 33) + "px",
+              animationDuration: seconds + "s",
+              animationDelay: -i * 2.7 + "s",
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}
+
+function ScrollTransition({
+  progress,
+  still,
+  aim,
+  profile,
+}: {
+  progress: MotionValue<number>;
+  still: boolean;
+  aim: MotionValue<number>;
+  profile: ReturnType<typeof quality>;
+}) {
+  const compact = profile === "compact";
+  const { depth } = settings;
+  const farY = useTransform(
+    progress,
+    [0, 1],
+    ["0%", (compact ? 2 : depth.distant) + "%"],
+  );
+  const frontY = useTransform(
+    progress,
+    [0, 0.9],
+    ["0%", (compact ? -12 : depth.foreground) + "%"],
+  );
+  const frameY = useTransform(progress, [0, 1], ["0%", depth.framing + "%"]);
+  const mist = useTransform(progress, [0, 0.24, 0.63, 1], [0, 0.1, 0.76, 0]);
+  const vanish = useTransform(progress, [0, 0.2, 0.73, 1], [1, 1, 0, 0]);
+  const crystals = useTransform(
+    aim,
+    [-1, 1],
+    [-depth.crystals, depth.crystals],
+  );
+  const arches = useTransform(aim, [-1, 1], [depth.ruins, -depth.ruins]);
+  const actor = useTransform(aim, [-1, 1], [depth.traveler, -depth.traveler]);
+  return (
+    <div className="sky" aria-hidden="true">
+      <SkyLayer />
+      <motion.div className="valley" style={still ? {} : { y: farY }}>
+        <MountainLayers />
+      </motion.div>
+      <motion.div className="suspended" style={still ? {} : { x: crystals }}>
+        <FloatingCrystals />
+      </motion.div>
+      <div className="fog" />
+      <motion.div
+        className="foreground"
+        style={still ? {} : { y: frameY, x: arches }}
+      >
+        <ForegroundRuins />
+      </motion.div>
+      <motion.div
+        className="ledge"
+        style={still ? {} : { y: frontY, x: actor, opacity: vanish }}
+      >
+        <Bluff />
+        <Wanderer />
+      </motion.div>
+      <AtmosphericParticles count={settings.profiles[profile].particles} />
+      {!still && <motion.div className="passage" style={{ opacity: mist }} />}
+    </div>
+  );
+}
+
+const timing = {
+  "--orbit": settings.orbit + "s",
+  "--mist": settings.mist + "s",
+  "--wind-cycle": settings.wind + "s",
+  "--breath": settings.breath + "s",
+  "--drift": settings.drift + "s",
+} as CSSProperties;
+export function CinematicIntro() {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const inView = useInView(ref, { amount: 0.01 });
+  const [paused, setPaused] = useState(false);
+  const [hidden, setHidden] = useState(document.hidden);
+  const [profile, setProfile] = useState<ReturnType<typeof quality>>(quality);
+  const pointer = useMotionValue(0);
+  const aim = useSpring(pointer, { stiffness: 38, damping: 15 });
+  const still = Boolean(reduced || paused);
+  const sleeping = still || !inView || hidden;
+  const canTrack = !sleeping && settings.profiles[profile].pointer;
+  useEffect(() => {
+    const change = () => setHidden(document.hidden);
+    const resize = () => setProfile(quality());
+    document.addEventListener("visibilitychange", change);
+    window.addEventListener("resize", resize);
+    return () => {
+      document.removeEventListener("visibilitychange", change);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+  useEffect(() => {
+    if (!canTrack) {
+      pointer.jump(0);
+      aim.jump(0);
+    }
+  }, [canTrack, pointer, aim]);
+  const { scrollYProgress: progress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const move = (event: PointerEvent) => {
+    if (event.pointerType === "mouse")
+      pointer.set((2 * event.clientX) / window.innerWidth - 1);
+  };
+  return (
+    <section
+      ref={ref}
+      id="intro"
+      className="intro"
+      aria-label={site.name}
+      style={timing}
+      data-paused={sleeping}
+      data-quality={profile}
+      onPointerMove={canTrack ? move : undefined}
+      onPointerLeave={() => pointer.set(0)}
+    >
+      <ScrollTransition
+        progress={progress}
+        still={still}
+        aim={aim}
+        profile={profile}
+      />
+      <IntroTypography still={still} progress={progress} />
       {!reduced && (
-        <button
-          className="pause"
-          type="button"
-          aria-label={label}
-          title={label}
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? <Play size={16} /> : <Pause size={16} />}
-        </button>
+        <MotionControls paused={paused} toggle={() => setPaused(!paused)} />
       )}
     </section>
   );

@@ -126,6 +126,13 @@ for (const [width, height] of [
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("img, svg image")).toHaveCount(0);
     await expect(page.locator(".kingdom")).toHaveCount(2);
+    const enter = await page.locator(".enter").boundingBox();
+    expect(enter!.height).toBeGreaterThanOrEqual(44);
+    expect(enter!.width).toBeGreaterThanOrEqual(44);
+    const traveler = await page.locator(".wanderer").boundingBox();
+    const tagline = await page.locator(".tag").boundingBox();
+    expect(tagline!.y + tagline!.height).toBeLessThan(traveler!.y);
+    expect(traveler!.y + traveler!.height).toBeLessThan(enter!.y);
     const moon = await page
       .locator('.intro .kingdom circle[r="202"]')
       .boundingBox();
@@ -173,5 +180,58 @@ for (const [width, height] of [
         ]),
       ).toEqual([]);
     }
+  });
+}
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+]) {
+  test.describe("Cinematic intro at " + width, () => {
+    test.use({
+      viewport: { width, height },
+      hasTouch: width < 500,
+      reducedMotion: "no-preference",
+    });
+    test("animates the seal and fabric, fades once and resumes on return", async ({
+      page,
+    }) => {
+      await page.goto("./");
+      const seal = page.locator(".seal");
+      const cloth = page.locator(".silk");
+      const title = page.locator(".title");
+      const control = page.locator(".pause");
+      const scroll = (fraction: number) =>
+        page.evaluate(
+          (p) => window.scrollTo({ top: innerHeight * p, behavior: "instant" }),
+          fraction,
+        );
+      await expect(seal).toHaveCSS("animation-name", "orbit");
+      await expect(seal).toHaveCSS("animation-play-state", "running");
+      const angle = () =>
+        seal.evaluate((node) => getComputedStyle(node).transform);
+      const shape = () =>
+        cloth.evaluate((node) => getComputedStyle(node).getPropertyValue("d"));
+      const original = await angle();
+      const originalShape = await shape();
+      await expect.poll(angle).not.toBe(original);
+      await expect.poll(shape).not.toBe(originalShape);
+      await control.focus();
+      await page.keyboard.press("Space");
+      await expect(seal).toHaveCSS("animation-play-state", "paused");
+      await expect(cloth).toHaveCSS("animation-play-state", "paused");
+      await page.keyboard.press("Space");
+      await expect(seal).toHaveCSS("animation-play-state", "running");
+      await scroll(0.5);
+      await expect(title).toHaveCSS("opacity", "0");
+      await expect(page.locator(".passage")).not.toHaveCSS("opacity", "0");
+      await scroll(1);
+      await expect(seal).toHaveCSS("animation-play-state", "paused");
+      await expect(title).toHaveCSS("opacity", "0");
+      await expect(page.locator(".ledge")).toHaveCSS("opacity", "0");
+      await scroll(0);
+      await expect(title).toHaveCSS("opacity", "1");
+      await expect(seal).toHaveCSS("animation-play-state", "running");
+    });
   });
 }

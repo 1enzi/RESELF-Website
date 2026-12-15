@@ -211,7 +211,7 @@ export function ProgressShowcase() {
 export function Philosophy() {
   return (
     <section id="principles" className="philosophy">
-      <Kingdom sunset />
+      <Kingdom />
       <div className="wrap block">
         <Reveal>
           <div className="label" lang="en">

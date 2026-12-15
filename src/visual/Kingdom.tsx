@@ -1,5 +1,5 @@
 import { memo, useId } from "react";
-import { Wanderer, Overlook } from "./Wanderer";
+import { Overlook } from "./Wanderer";
 
 // The skyline is deterministic. A ridge costs one path regardless of its detail.
 function noise(n: number) {
@@ -114,50 +114,7 @@ function Shard() {
   );
 }
 
-function Portal() {
-  return (
-    <g fill="#0c0819">
-      <path
-        fillRule="evenodd"
-        d="M-270-40H190L121-9l-3 32-14 3-13 45 14 29-19 16-12 89-11 5-4 55 18 2-1 18-16 7-22 403 25 4-2 23-22 5-9 107-239 126Z
- M-133 745l22-505Q-107 106-26 57Q31 140 21 248L-9 714Z"
-      />
-      <path
-        d="M-142 524l16-339Q-96 67-26 41Q50 122 30 314L6 730M30 665l36-545 18-33M-21 64Q-88 94-98 222l-17 447"
-        fill="none"
-        stroke="#604075"
-        strokeWidth="4"
-      />
-      <path d="M-85 590l19-329Q-63 206-42 179Q-24 206-27 252l-20 335h-10l20-337q2-36-7-51-10 15-12 61L-74 594ZM-108 255Q-100 204-52 162L-23 74l18 94q33 29 26 76L-5 185l-50-14Z" />
-      <path d="M-216 850l87-207 46-31 31 8 52-41 31 43 34-4-9 70 60 59 91 17 36 21 107 9 110 98 97 108h-880Z" />
-      <path
-        d="M-5 570l24-261 31-4-19 299M62 670l-26 1-30 20 53-7ZM46 160l31-70 15 8-7 11Z"
-        fill="#2c1c40"
-      />
-      <path d="M-217 44Q-61 30 95 178L19 80 188 52 81 49 297-21 93 9 32-6-80-48Z" />
-      <path
-        d="M-99-6Q45 57 107 40T282 92M-24-20Q99 103 220 124l30 28"
-        stroke="#0c0819"
-        strokeWidth="6"
-        fill="none"
-      />
-      {Array.from({ length: 48 }, (_, i) => {
-        const x = noise(i) * 350 - 98;
-        const y = noise(12 + i) * 142 - 41 + x * 0.16;
-        return (
-          <path
-            key={i}
-            transform={`translate(${x} ${y}) rotate(${noise(786 + i) * 160 - 65}) scale(${0.42 + noise(44 + i)})`}
-            d="M0 0q6-19 30-12Q17 0 0 0Q-7-20-26-26q1 14 26 26Q-11 6-14 18Q-2 14 0 0"
-            fill={i % 4 ? "#100a20" : "#39204c"}
-          />
-        );
-      })}
-    </g>
-  );
-}
-
-function Sky({ id, sunset }: { id: string; sunset: boolean }) {
+function Sky({ id }: { id: string }) {
   return (
     <>
       <defs>
@@ -166,37 +123,16 @@ function Sky({ id, sunset }: { id: string; sunset: boolean }) {
           <stop offset=".24" stopColor="#201436" />
           <stop offset=".47" stopColor="#493067" />
           <stop offset=".61" stopColor="#9461ad" />
-          <stop offset=".71" stopColor={sunset ? "#ffbfba" : "#ecc5ff"} />
+          <stop offset=".71" stopColor="#ffbfba" />
           <stop offset=".88" stopColor="#674782" />
           <stop offset="1" stopColor="#221931" />
         </linearGradient>
         <radialGradient id={id + "sun"}>
           <stop stopColor="#fff8ff" />
-          <stop offset=".13" stopColor={sunset ? "#ffd3ab" : "#ffdfff"} />
-          <stop
-            offset=".49"
-            stopColor={sunset ? "#ea87ae" : "#d18fe9"}
-            stopOpacity=".55"
-          />
+          <stop offset=".13" stopColor="#ffd3ab" />
+          <stop offset=".49" stopColor="#ea87ae" stopOpacity=".55" />
           <stop offset="1" stopColor="#b379d9" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id + "moon"} cx=".34" cy=".2" r=".82">
-          <stop stopColor="#0b081a" />
-          <stop offset=".85" stopColor="#140e27" />
-          <stop offset=".976" stopColor="#322049" />
-          <stop offset="1" stopColor="#b582dc" />
-        </radialGradient>
-        <radialGradient id={id + "halo"}>
-          <stop offset=".58" stopColor="#b185ff" stopOpacity=".48" />
-          <stop offset=".76" stopColor="#d2a3ff" stopOpacity=".12" />
-          <stop offset="1" stopColor="#ac6bfa" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={id + "beam"} x2="0" y2="1">
-          <stop stopColor="#f4d6ff" stopOpacity=".3" />
-          <stop offset=".25" stopColor="#d4b8ff" stopOpacity="0" />
-          <stop offset=".6" stopColor="#eecaff" stopOpacity=".08" />
-          <stop offset="1" stopColor="white" />
-        </linearGradient>
       </defs>
       <path fill={`url(#${id}sky)`} d="M-2000 0H2000V1000H-2000Z" />
       <ellipse cy="669" rx="765" ry="206" fill={`url(#${id}sun)`} />
@@ -218,47 +154,25 @@ function Sky({ id, sunset }: { id: string; sunset: boolean }) {
           fill="#fff3ff"
         />
       ))}
-      {sunset ? (
-        <g transform="translate(95 -60)">
-          <ellipse cy="570" rx="340" ry="265" fill={`url(#${id}sun)`} />
-          <circle cy="570" r="73" fill="#ffe1d1" />
-        </g>
-      ) : (
-        <>
-          <circle r="310" cy="-35" fill={`url(#${id}halo)`} />
-          <circle
-            r="202"
-            cy="-35"
-            fill={`url(#${id}moon)`}
-            stroke="#c492e0"
-            strokeWidth=".8"
-          />
-          <path
-            d="M-115 131A202 202 0 0 0 199 0A217 217 0 0 1-115 131Z"
-            fill="#f3cfff"
-          />
-          <path d="M-.7 167H.7L1 664H-1Z" fill={`url(#${id}beam)`} />
-          <path
-            d="M0 135 2 165 51 167 2 169 0 203-2 169-51 167-2 165Z"
-            fill="#fff6ff"
-          />
-        </>
-      )}
+      <g transform="translate(95 -60)">
+        <ellipse cy="570" rx="340" ry="265" fill={`url(#${id}sun)`} />
+        <circle cy="570" r="73" fill="#ffe1d1" />
+      </g>
     </>
   );
 }
 
-function KingdomScene({ sunset = false }: { sunset?: boolean }) {
+function KingdomScene() {
   const id = useId();
   const paint = (name: string) => `url(#${id + name})`;
   return (
     <svg
-      className={sunset ? "kingdom sunset" : "kingdom"}
+      className="kingdom sunset"
       viewBox="-2000 0 4000 1000"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
-      <Sky id={id} sunset={sunset} />
+      <Sky id={id} />
       <defs>
         <path
           id={id + "tower"}
@@ -277,13 +191,6 @@ function KingdomScene({ sunset = false }: { sunset?: boolean }) {
           <stop stopColor="#e6bdf8" stopOpacity="0" />
           <stop offset=".72" stopColor="#e9b3ff" stopOpacity=".72" />
           <stop offset="1" stopColor="#b57adb" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id={id + "edge"}>
-          <stop stopColor="#281933" />
-          <stop offset=".4" stopColor="#ce8ada" />
-          <stop offset=".53" stopColor="#ffe7fc" />
-          <stop offset=".66" stopColor="#ba7cd5" />
-          <stop offset="1" stopColor="#261835" />
         </linearGradient>
       </defs>
       <g fill="#e1beff" opacity=".4">
@@ -362,39 +269,9 @@ function KingdomScene({ sunset = false }: { sunset?: boolean }) {
           transform={`translate(${x} ${[321, 414, 523, 605, 560, 395, 272][i]}) rotate(${i % 2 ? 13 : -12}) scale(${[1, 0.76, 0.35, 0.15, 0.25, 0.85, 1.14][i]})`}
         />
       ))}
-      {sunset ? <Overlook /> : <Wanderer edge={paint("edge")} />}
+      <Overlook />
     </svg>
   );
 }
 
 export const Kingdom = memo(KingdomScene);
-export const Ruins = memo(function Ruins() {
-  return (
-    <svg className="ruins" aria-hidden="true">
-      <defs>
-        <g id="arch">
-          <Portal />
-        </g>
-      </defs>
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 4000 1000"
-        preserveAspectRatio="xMinYMid slice"
-      >
-        <use href="#arch" transform="translate(179 0) skewX(-5)" />
-      </svg>
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 4000 1000"
-        preserveAspectRatio="xMaxYMid slice"
-      >
-        <use
-          href="#arch"
-          transform="translate(3838 -36) scale(-1 1.08) skewX(-8)"
-        />
-      </svg>
-    </svg>
-  );
-});
